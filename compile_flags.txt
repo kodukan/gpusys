@@ -1,0 +1,16 @@
+-O2
+-std=c99
+-Wall
+-Wextra
+-ffreestanding
+-fuse-ld=lld
+-flto
+-mno-stack-arg-probe
+-nostdlib
+-nodefaultlibs
+-nostartfiles
+-Wl,-entry:_start,-stack:0x10000,-subsystem:console
+-Ideps
+-Llib
+-lnvml.lib
+-lkernel32.lib
