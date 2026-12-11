@@ -38,7 +38,7 @@ clang gpusys.c -o gpusys.exe @compile_flags.txt
 
 - NVIDIA GPUs only. All GPU data comes from NVML; on AMD or Intel systems `nvmlInit()` fails, the tool prints `Failed to initialize NVML (NVIDIA GPUs only)` and exits with code 1.
 - Output is strictly ASCII. Non-ASCII process names are mangled (accepted trade-off for plain `WriteFile` output).
-- Process names longer than 40 characters are truncated to 37 characters plus `...` (ellipsis).
+- Process names longer than 39 characters are truncated to 36 characters plus `...` (ellipsis).
 
 ## Future plans
 
