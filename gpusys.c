@@ -1,10 +1,41 @@
+// -----------------------------------------------------------------------------
+//
+// gpusys - 1.0.0
+// Copyright (C) 2026
+//
+// A tiny, single-file Windows CLI tool that prints GPU and system statistics in
+// an endless loop.
+//
+// -----------------------------------------------------------------------------
+//
+// MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+//
+// -----------------------------------------------------------------------------
+
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <tlhelp32.h>
 #include <psapi.h>
 #include <nvml.h>
 
-#define VERSION "1.0.0.0"
 #define INITIAL_SLEEP_TIME 2000
 
 typedef struct GpuStats {
@@ -227,6 +258,7 @@ static void PrintStats(nvmlDevice_t Device)
 void _start(void)
 {
     DWORD SleepTime = INITIAL_SLEEP_TIME;
+    nvmlDevice_t Device;
 
     if (nvmlInit() != NVML_SUCCESS)
     {
@@ -234,7 +266,6 @@ void _start(void)
         ExitProcess(1);
     }
 
-    nvmlDevice_t Device;
     if (nvmlDeviceGetHandleByIndex(0, &Device) != NVML_SUCCESS)
     {
         WriteStdoutLiteral("No NVIDIA GPU at index 0\n");
